@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extraction Concentration & Value Table</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
+
+  .dac-table-wrap {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: #fff;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .dac-table-wrap .table-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .dac-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .dac-table-wrap colgroup col.col-mat  { width: 17%; }
+  .dac-table-wrap colgroup col.col-src  { width: 16%; }
+  .dac-table-wrap colgroup col.col-conc { width: 26%; }
+  .dac-table-wrap colgroup col.col-g    { width: 14%; }
+  .dac-table-wrap colgroup col.col-t    { width: 27%; }
+
+  .dac-table-wrap thead th {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #999;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1.5px solid #1a1a1a;
+    background: #fff;
+  }
+
+  .dac-table-wrap tbody tr.group-row td {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #aaa;
+    background: #f8f8f6;
+    padding: 5px 12px;
+    border-top: 1px solid #e8e8e4;
+  }
+
+  .dac-table-wrap tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ebebeb;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .dac-table-wrap tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .dac-table-wrap tbody tr.highlight-row td {
+    background: #fafaf7;
+  }
+
+  .dac-table-wrap .mat {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: #111;
+  }
+
+  .dac-table-wrap .sub {
+    font-size: 11.5px;
+    color: #999;
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  .dac-table-wrap .conc-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #111;
+  }
+
+  .dac-table-wrap .conc-secondary {
+    color: #aaa;
+    margin-top: 1px;
+  }
+
+  .dac-table-wrap .conc-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: #bbb;
+    letter-spacing: 0.03em;
+  }
+
+  .dac-table-wrap .conc-note {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 3px;
+  }
+
+  .dac-table-wrap .price {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    color: #111;
+  }
+
+  .dac-table-wrap .price-note {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 3px;
+  }
+
+  .dac-table-wrap .cost-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    background: #f0ece3;
+    color: #7a5c1e;
+    border: 1px solid #ddd3b8;
+    border-radius: 3px;
+    padding: 2px 7px;
+    margin-bottom: 3px;
+  }
+
+  .dac-table-wrap .na {
+    font-style: italic;
+    color: #bbb;
+    font-size: 12.5px;
+  }
+
+  .dac-table-wrap .footnote {
+    font-size: 11px;
+    color: #bbb;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #ebebeb;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .dac-table-wrap { font-size: 12px; }
+    .dac-table-wrap colgroup col.col-g { display: none; }
+    .dac-table-wrap thead th.hide-mobile { display: none; }
+    .dac-table-wrap tbody td.hide-mobile { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="dac-table-wrap">
+  <div class="table-title">Extraction concentration &amp; value by material</div>
+  <table>
+    <colgroup>
+      <col class="col-mat">
+      <col class="col-src">
+      <col class="col-conc">
+      <col class="col-g hide-mobile">
+      <col class="col-t">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Material</th>
+        <th>Source</th>
+        <th>Concentration in source</th>
+        <th class="hide-mobile">$/gram</th>
+        <th>$/metric ton</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- SOLID PHASE -->
+      <tr class="group-row"><td colspan="5">Solid phase — mined ore</td></tr>
+
+      <tr>
+        <td><div class="mat">Gold</div></td>
+        <td><div class="conc-val">Ore</div></td>
+        <td>
+          <div class="conc-val">0.5 – 5 ppm <span class="conc-type">w/w</span></div>
+          <div class="conc-note">Economic deposits; often invisible to naked eye</div>
+        </td>
+        <td class="hide-mobile"><div class="price">~$146</div></td>
+        <td><div class="price">~$146,000,000</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="mat">Platinum</div></td>
+        <td><div class="conc-val">Ore</div></td>
+        <td>
+          <div class="conc-val">3 – 8 ppm <span class="conc-type">w/w</span></div>
+          <div class="conc-note">Merensky Reef, Bushveld Complex, South Africa (g/t = ppm w/w)</div>
+        </td>
+        <td class="hide-mobile"><div class="price">~$64</div></td>
+        <td><div class="price">~$64,000,000</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="mat">Uranium</div></td>
+        <td><div class="conc-val">Ore</div></td>
+        <td>
+          <div class="conc-val">750 – 20,000 ppm <span class="conc-type">w/w</span></div>
+          <div class="conc-note">~0.075% minimum viable; some Canadian mines up to 20%</div>
+        </td>
+        <td class="hide-mobile"><div class="price">~$0.19</div></td>
+        <td><div class="price">~$188,000</div></td>
+      </tr>
+
+      <tr>
+        <td><div class="mat">Copper</div></td>
+        <td><div class="conc-val">Ore</div></td>
+        <td>
+          <div class="conc-val">5,000 – 20,000 ppm <span class="conc-type">w/w</span></div>
+          <div class="conc-note">~0.5 – 2% in minable ore</div>
+        </td>
+        <td class="hide-mobile"><div class="price">~$0.014</div></td>
+        <td><div class="price">~$13,800</div></td>
+      </tr>
+
+      <!-- LIQUID PHASE -->
+      <tr class="group-row"><td colspan="5">Liquid phase — extracted from brine or water</td></tr>
+
+      <tr>
+        <td><div class="mat">Lithium</div></td>
+        <td><div class="conc-val">Brine</div></td>
+        <td>
+          <div class="conc-val">50 – 7,000 ppm <span class="conc-type">w/w</span></div>
+          <div class="conc-note">Commercial brines; seawater ~0.17 ppm (uneconomic)</div>
+        </td>
+        <td class="hide-mobile"><div class="price">~$0.013</div></td>
+        <td><div class="price">~$13,000</div></td>
+      </tr>
+
+
+      <tr>
+        <td><div class="mat">Deuterium</div><div class="sub">heavy water</div></td>
+        <td><div class="conc-val">Ocean water</div></td>
+        <td>
+          <div class="conc-val">~150 ppm <span class="conc-type">w/w</span></div>
+          <div class="conc-note">D atoms per H; extracted via Girdler sulfide process</div>
+        </td>
+        <td class="hide-mobile"><div class="price">~$0.33</div></td>
+        <td><div class="price">~$330,000</div></td>
+      </tr>
+
+      <!-- GAS PHASE -->
+      <tr class="group-row"><td colspan="5">Gas phase — extracted from natural gas</td></tr>
+
+      <tr>
+        <td><div class="mat">Helium</div></td>
+        <td><div class="conc-val">Natural gas</div></td>
+        <td>
+          <div class="conc-val">400 – 3,500 ppm <span class="conc-type">v/v</span></div>
+          <div class="conc-val conc-secondary">(100 – 875 ppm <span class="conc-type">w/w</span>)</div>
+          <div class="conc-note">Typical 0.04–0.35%; atmosphere ~5 ppm (uneconomic). w/w assumes methane as host gas (M=16 g/mol)</div>
+        </td>
+        <td class="hide-mobile"><div class="price">~$0.10</div></td>
+        <td><div class="price">~$97,000 – 128,000</div></td>
+      </tr>
+
+      <!-- DAC REFERENCE -->
+      <tr class="group-row"><td colspan="5">Reference — direct air capture</td></tr>
+
+      <tr class="highlight-row">
+        <td><div class="mat">CO₂</div><div class="sub">direct air capture</div></td>
+        <td><div class="conc-val">Atmosphere</div></td>
+        <td>
+          <div class="conc-val">~420 ppm <span class="conc-type">v/v</span></div>
+          <div class="conc-val conc-secondary">(~637 ppm <span class="conc-type">w/w</span>)</div>
+          <div class="conc-note">Uniform globally. w/w derived from molar mass ratio CO₂/air (44/29)</div>
+        </td>
+        <td class="hide-mobile"><div class="na">no value</div></td>
+        <td>
+          <div class="price">~$290 – 900</div>
+          <div class="price-note">Industrial commodity price (delivered, purified CO₂)</div>
+          <div style="margin-top:6px;"><span class="cost-tag">DAC capture cost: $500 – $1,000+/ton today</span></div>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="footnote">
+    Spot prices as of mid-May 2026. $/metric ton converted from $/gram (×1,000,000) except uranium (converted from $/lb U₃O₈), helium (from $/metric ton bulk), and CO₂ (DAC capture cost; industrial commodity price shown separately). Concentration ranges reflect economic extraction grades, not crustal or oceanic averages unless noted. Lithium pricing highly volatile (peaked ~$80/kg in 2022; ~$13/kg in 2026). w/w = parts per million by mass; v/v = parts per million by volume. CO₂ w/w derived from molar mass ratio (44/29); helium w/w assumes methane host gas (4/16).
+  </div>
+</div>
+</body>
+</html>

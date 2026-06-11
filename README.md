@@ -1,6 +1,6 @@
 # Napkin Thoughts — Supporting Files
 
-This repository hosts data, code, spreadsheets, and other working files referenced in [**Napkin Thoughts**](https://napkinthoughts.virajshah.co/), a publication by **Viraj Shah**.
+This repository hosts data, code, spreadsheets, and other working files referenced in [**Napkin Thoughts**](https://napkinthoughts.virajshah.co/), a publication by Viraj Shah.
 
 ---
 
